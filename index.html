@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人主页 - 商务简约风</title>
+    <style>
+        /* --- 全局样式设置 --- */
+        :root {
+            --primary-color: #2c3e50; /* 深蓝色，商务感 */
+            --accent-color: #3498db;  /* 亮蓝色，用于链接 */
+            --bg-color: #f9f9f9;      /* 浅灰背景，护眼 */
+            --text-color: #333333;    /* 深灰文字 */
+            --light-text: #666666;    /* 浅灰文字 */
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        a { text-decoration: none; color: var(--accent-color); transition: 0.3s; }
+        a:hover { color: var(--primary-color); }
+
+        /* --- 容器布局 --- */
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: var(--white);
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-radius: 8px;
+        }
+
+        /* --- 头部个人信息 --- */
+        header {
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 30px;
+            margin-bottom: 30px;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #eee;
+            margin-bottom: 15px;
+        }
+
+        h1 { margin: 10px 0; font-size: 24px; color: var(--primary-color); }
+        .intro { color: var(--light-text); font-size: 16px; }
+
+        /* --- 模块通用样式 --- */
+        section { margin-bottom: 40px; }
+        h2 {
+            font-size: 18px;
+            border-left: 4px solid var(--primary-color);
+            padding-left: 10px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        /* --- 技能标签 --- */
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .skill-tag {
+            background: #eee;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            color: var(--text-color);
+        }
+
+        /* --- 联系方式 --- */
+        .contact-list {
+            list-style: none;
+            padding: 0;
+        }
+        .contact-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .contact-label {
+            font-weight: bold;
+            width: 80px;
+            color: var(--light-text);
+        }
+
+        /* --- 文章列表 --- */
+        .article-item {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+        .article-item:last-child { border-bottom: none; }
+        .article-title {
+            font-size: 16px;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+        .article-date {
+            font-size: 12px;
+            color: #999;
+        }
+        .article-summary {
+            font-size: 14px;
+            color: var(--light-text);
+            margin-top: 5px;
+        }
+
+        /* --- 页脚 --- */
+        footer {
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            margin-top: 50px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        /* --- 手机端适配 --- */
+        @media (max-width: 600px) {
+            .container { margin: 0; border-radius: 0; padding: 20px; }
+            .contact-label { width: 60px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 1. 个人基础信息 -->
+        <header>
+            <!-- 请替换下面的 src 为你的头像图片链接或本地文件路径 -->
+            <img src="https://via.placeholder.com/150" alt="个人头像" class="avatar">
+            <h1>你的名字</h1>
+            <p class="intro">资深项目经理 | 专注于效率提升与团队协作 | 5 年行业经验</p>
+        </header>
+
+        <!-- 2. 专业能力 -->
+        <section id="skills">
+            <h2>专业能力</h2>
+            <div class="skills-list">
+                <span class="skill-tag">项目管理</span>
+                <span class="skill-tag">数据分析</span>
+                <span class="skill-tag">团队领导</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">商务谈判</span>
+                <!-- 你可以复制上一行来增加更多技能 -->
+            </div>
+        </section>
+
+        <!-- 3. 联系方式 -->
+        <section id="contact">
+            <h2>联系方式</h2>
+            <ul class="contact-list">
+                <li>
+                    <span class="contact-label">邮箱:</span>
+                    <a href="mailto:yourname@example.com">yourname@example.com</a>
+                </li>
+                <li>
+                    <span class="contact-label">微信:</span>
+                    <span>WeChatID_12345</span>
+                </li>
+                <li>
+                    <span class="contact-label">领英:</span>
+                    <a href="#" target="_blank">linkedin.com/in/yourname</a>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 4. 文章列表 (工作思考) -->
+        <section id="articles">
+            <h2>工作思考与文章</h2>
+            
+            <!-- 文章 1 -->
+            <div class="article-item">
+                <a href="#" class="article-title">如何高效管理远程团队？</a>
+                <span class="article-date">2023-10-15</span>
+                <p class="article-summary">简述：关于远程协作工具的选型以及每日站会的优化经验...</p>
+            </div>
+
+            <!-- 文章 2 -->
+            <div class="article-item">
+                <a href="#" class="article-title">职场沟通中的非暴力沟通技巧</a>
+                <span class="article-date">2023-09-20</span>
+                <p class="article-summary">简述：分享在跨部门沟通中如何减少冲突，达成共识...</p>
+            </div>
+
+            <!-- 文章 3 -->
+            <div class="article-item">
+                <a href="#" class="article-title">2023 年行业趋势观察</a>
+                <span class="article-date">2023-08-05</span>
+                <p class="article-summary">简述：针对本行业下半年发展的几点个人预测...</p>
+            </div>
+            
+            <!-- 复制上面的 div 块可以添加更多文章 -->
+        </section>
+
+        <!-- 页脚 -->
+        <footer>
+            <p>&copy; 2023 你的名字。All Rights Reserved.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
